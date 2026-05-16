@@ -1,65 +1,99 @@
-import Image from "next/image";
+import Link from 'next/link'
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+      {/* Nav */}
+      <nav className="flex items-center justify-between px-8 py-5 max-w-6xl mx-auto">
+        <span className="text-xl font-bold text-blue-700">🐶 EyeRelax Pro</span>
+        <div className="flex gap-4">
+          <Link href="/pricing" className="text-sm text-gray-600 hover:text-gray-900">Pricing</Link>
+          <Link href="/login" className="text-sm bg-blue-600 text-white px-4 py-1.5 rounded-full hover:bg-blue-700">
+            Sign in
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </nav>
+
+      {/* Hero */}
+      <section className="text-center px-6 pt-20 pb-24 max-w-3xl mx-auto">
+        <div className="text-7xl mb-6">🐶</div>
+        <h1 className="text-5xl font-bold text-gray-900 leading-tight mb-5">
+          Rest your eyes.<br />Every 15 minutes.
+        </h1>
+        <p className="text-xl text-gray-600 mb-10 max-w-xl mx-auto">
+          A guided focal-point exercise that moves across your screen to reduce eye strain,
+          prevent fatigue, and keep you sharp during long work sessions.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link
+            href="/login"
+            className="bg-blue-600 text-white px-8 py-3.5 rounded-full text-lg font-semibold hover:bg-blue-700 transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Start for free
+          </Link>
+          <Link
+            href="/pricing"
+            className="border border-gray-300 text-gray-700 px-8 py-3.5 rounded-full text-lg font-semibold hover:border-gray-400 transition"
           >
-            Documentation
-          </a>
+            See pricing
+          </Link>
         </div>
-      </main>
-    </div>
-  );
+        <p className="text-sm text-gray-400 mt-4">Free forever · No credit card required</p>
+      </section>
+
+      {/* How it works */}
+      <section className="bg-white py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-bold text-center text-gray-900 mb-14">How it works</h2>
+          <div className="grid sm:grid-cols-3 gap-10 text-center">
+            {[
+              { icon: '⏱️', title: 'Set your interval', desc: 'Choose 5, 10, or 15 minutes between exercises.' },
+              { icon: '👀', title: 'Follow the dog', desc: 'A focal point moves to the screen edges — just track it with your eyes.' },
+              { icon: '😌', title: 'Feel the relief', desc: 'Reduced eye strain, headaches, and fatigue after just one session.' },
+            ].map(({ icon, title, desc }) => (
+              <div key={title}>
+                <div className="text-4xl mb-4">{icon}</div>
+                <h3 className="font-semibold text-gray-900 mb-2">{title}</h3>
+                <p className="text-gray-500 text-sm">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Social proof */}
+      <section className="py-20 px-6 max-w-4xl mx-auto">
+        <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">Why eye exercises matter</h2>
+        <div className="grid sm:grid-cols-2 gap-6">
+          {[
+            { stat: '65%', desc: 'of people who use computers daily experience digital eye strain' },
+            { stat: '20-20-20', desc: 'rule: every 20 min, look at something 20 ft away for 20 seconds' },
+            { stat: '50%', desc: 'reduction in eye fatigue reported with regular focal-point exercises' },
+            { stat: '2 min', desc: 'is all it takes — each exercise session is under 2 minutes' },
+          ].map(({ stat, desc }) => (
+            <div key={stat} className="bg-blue-50 rounded-2xl p-6">
+              <div className="text-3xl font-bold text-blue-600 mb-2">{stat}</div>
+              <p className="text-gray-600 text-sm">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-blue-600 py-20 px-6 text-center">
+        <h2 className="text-3xl font-bold text-white mb-4">Start relaxing your eyes today</h2>
+        <p className="text-blue-100 mb-8">Free plan available. Upgrade for full features.</p>
+        <Link
+          href="/login"
+          className="bg-white text-blue-600 px-8 py-3.5 rounded-full text-lg font-semibold hover:bg-blue-50 transition"
+        >
+          Get started free
+        </Link>
+      </section>
+
+      <footer className="text-center py-8 text-gray-400 text-sm">
+        © {new Date().getFullYear()} EyeRelax Pro · <Link href="/pricing" className="hover:text-gray-600">Pricing</Link>
+      </footer>
+    </main>
+  )
 }
